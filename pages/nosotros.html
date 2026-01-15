@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - SecureGuard</title>
+
+        <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../images/logo.png">
+    <link rel="shortcut icon" type="image/png" href="../images/logo.png">
+    <link rel="apple-touch-icon" href="../images/logo.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-orange: #FFA726;
+            --secondary-orange: #FF8A00;
+            --dark-bg: #1a1a1a;
+            --darker-bg: #0d0d0d;
+            --navy-blue: #262626;
+            --light-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(13, 13, 13, 0.98);
+            padding: 1.2rem 0;
+            transition: all 0.4s ease;
+            box-shadow: none;
+        }
+
+        .navbar-custom.scrolled {
+            background-color: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0.8rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-orange) !important;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 15px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-orange) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            color: white;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 167, 38, 0.3);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 167, 38, 0.5);
+        }
+
+        /* Hero Banner */
+        .about-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #262626 100%);
+            overflow: hidden;
+            padding: 120px 0 60px;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('../images/logo.png') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .about-hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .about-hero-title span {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Mission & Vision Section */
+        .mission-vision-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--dark-bg);
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+            margin: 25px auto 60px;
+            border-radius: 2px;
+        }
+
+        .mission-vision-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .mission-vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 167, 38, 0.15);
+            border-color: rgba(255, 167, 38, 0.3);
+        }
+
+        .mission-vision-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .mission-vision-card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-text {
+            color: var(--medium-gray);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            border: 2px solid transparent;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(255, 167, 38, 0.15);
+            border-color: rgba(255, 167, 38, 0.3);
+        }
+
+        .team-image-container {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--dark-bg), var(--navy-blue));
+        }
+
+        .team-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            opacity: 0.9;
+        }
+
+        .team-member:hover .team-image {
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .team-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(13, 13, 13, 0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 25px;
+        }
+
+        .team-icon {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .team-content {
+            padding: 35px 30px;
+        }
+
+        .team-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .team-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .team-description {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            font-size: 0.98rem;
+        }
+
+        /* Organigrama Section */
+        .organigrama-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            color: white;
+        }
+
+        .organigrama-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-top: 40px;
+        }
+
+        .organigrama-image {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .cta-content {
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--dark-bg);
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+            margin-bottom: 40px;
+        }
+
+        .btn-cta {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            color: white;
+            padding: 16px 50px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 167, 38, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 167, 38, 0.6);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0d0d0d;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--secondary-orange);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-hero {
+                padding: 100px 0 60px;
+                min-height: 40vh;
+            }
+
+            .about-hero-title {
+                font-size: 2.5rem;
+            }
+
+            .about-hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .navbar-nav .nav-link {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .btn-contact {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .mission-vision-card {
+                margin-bottom: 30px;
+            }
+
+            .team-image-container {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero-title {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .mission-vision-card,
+            .team-content {
+                padding: 30px 25px;
+            }
+
+            .card-title {
+                font-size: 1.6rem;
+            }
+
+            .team-title {
+                font-size: 1.4rem;
+            }
+
+            .organigrama-container {
+                padding: 25px;
+            }
+
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+
+            .navbar-brand i {
+                font-size: 1.6rem;
+            }
+
+            .about-hero-title {
+                font-size: 1.8rem;
+            }
+
+            .team-image-container {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <img src="../images/logo.png" alt="SecureGuard Logo" style="height: 50px; width: auto;">
+                COASERLOS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background-color: var(--primary-orange);">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="nosotros.html">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-contact">Contáctanos</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content" data-aos="fade-up">
+                <h1 class="about-hero-title">Sobre <span>Nosotros</span></h1>
+                <p class="about-hero-subtitle">Conoce quiénes somos, nuestra misión y el equipo comprometido con tu seguridad</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="mission-vision-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Misión y Visión</h2>
+            
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                    <div class="mission-vision-card">
+                        <i class="bi bi-bullseye card-icon"></i>
+                        <h3 class="card-title">Misión</h3>
+                        <p class="card-text">
+                            Somos un equipo humano comprometido, idóneo y proactivo que dirige sus esfuerzos a satisfacer las necesidades de seguridad de todos sus clientes, brindando las mejores alternativas en seguridad integral y preventiva, respetando las leyes, respetando al ser humano, optimizando los recursos y procedimientos de tal forma que nuestra labor diaria sea responsable, eficiente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                    <div class="mission-vision-card">
+                        <i class="bi bi-eye card-icon"></i>
+                        <h3 class="card-title">Visión</h3>
+                        <p class="card-text">
+                            Entregar a todos nuestros clientes nuestra dedicación incondicional, proveyendo y destinando el mayor esfuerzo y honestidad en nuestros servicios, constituyéndose así en una empresa líder en el ramo de la seguridad integral y con verdadera vocación de servicio.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestro Equipo</h2>
+
+            <div class="row">
+                <!-- Vigilantes de Seguridad -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-member">
+                        <div class="team-image-container">
+                            <img src="../images/vigilantes-equipo.jpeg" alt="Vigilantes de Seguridad" class="team-image">
+                            <div class="team-overlay">
+                                <i class="bi bi-shield-check team-icon"></i>
+                            </div>
+                        </div>
+                        <div class="team-content">
+                            <h3 class="team-title">Vigilantes de Seguridad</h3>
+                            <p class="team-subtitle">Nuestro valor más importante</p>
+                            <p class="team-description">
+                                Contamos con personal capacitado y certificado para desarrollar la tarea de vigilar, proteger y salvaguardar al cliente y sus bienes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supervisor de Seguridad -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-member">
+                        <div class="team-image-container">
+                            <img src="../images/supervisor-equipo.jpeg" alt="Supervisor de Seguridad" class="team-image">
+                            <div class="team-overlay">
+                                <i class="bi bi-person-badge team-icon"></i>
+                            </div>
+                        </div>
+                        <div class="team-content">
+                            <h3 class="team-title">Supervisor de Seguridad</h3>
+                            <p class="team-subtitle">Control y Supervisión</p>
+                            <p class="team-description">
+                                Controla, verifica e inspecciona los puestos de servicio así como la correcta y eficiente ejecución de las tareas del vigilante de seguridad. Realiza la reacción necesaria frente a las novedades existentes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Central de Monitoreo -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-member">
+                        <div class="team-image-container">
+                            <img src="../images/monitoreo-equipo.jpeg" alt="Central de Monitoreo" class="team-image">
+                            <div class="team-overlay">
+                                <i class="bi bi-display team-icon"></i>
+                            </div>
+                        </div>
+                        <div class="team-content">
+                            <h3 class="team-title">Central de Monitoreo</h3>
+                            <p class="team-subtitle">Vigilancia 24/7</p>
+                            <p class="team-description">
+                                Permite la vigilancia y control de los puestos de servicio las 24 horas del día, los 365 días del año. Realiza el control visual de los Circuitos Cerrados de Televisión CCTV de cada lugar de servicio. Recibe las señales electrónicas de alarma, valora la novedad y envía el auxilio necesario.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organigrama Section -->
+    <section class="organigrama-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;" data-aos="fade-up">Estructura Organizacional</h2>
+            <div class="organigrama-container" data-aos="zoom-in" data-aos-delay="200">
+                <img src="../images/organigrama.avif" alt="Organigrama SecureGuard" class="organigrama-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="fade-up">
+                <h2 class="cta-title">¿Quieres formar parte de nuestro equipo?</h2>
+                <p class="cta-subtitle">Únete a nosotros y trabaja en una empresa líder en seguridad</p>
+                <a href="../index.html#contacto" class="btn-cta">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SecureGuard. Todos los derechos reservados. | Diseñado con <i class="bi bi-heart-fill" style="color: var(--primary-orange);"></i></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form button functionality
+        document.querySelectorAll('.btn-contact').forEach(btn => {
+            btn.addEventListener('click', () => {
+                window.location.href = '../index.html#contacto';
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('.navbar-custom');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

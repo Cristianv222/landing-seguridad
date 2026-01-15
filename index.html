@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COASERLOS - Protegiendo lo que más importa</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./images/logo.png">
+    <link rel="shortcut icon" type="image/png" href="./images/logo.png">
+    <link rel="apple-touch-icon" href="./images/logo.png">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-orange: #FFA726;
+            --secondary-orange: #FF8A00;
+            --dark-bg: #1a1a1a;
+            --darker-bg: #0d0d0d;
+            --navy-blue: #262626;
+            --light-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background-color: rgba(13, 13, 13, 0.98);
+            padding: 1.2rem 0;
+            transition: all 0.4s ease;
+            box-shadow: none;
+        }
+
+        .navbar-custom.scrolled {
+            background-color: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0.8rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--primary-orange) !important;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand i {
+            font-size: 2rem;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0 15px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-orange) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+            transition: width 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            color: white;
+            padding: 12px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 167, 38, 0.3);
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 167, 38, 0.5);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #262626 100%);
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('./images/34.svg') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, rgba(248, 249, 250, 0.3));
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 167, 38, 0.2);
+            border: 2px solid var(--primary-orange);
+            color: var(--primary-orange);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .hero-feature-item i {
+            color: var(--primary-orange);
+            font-size: 1.3rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            color: white;
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 167, 38, 0.4);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 167, 38, 0.6);
+        }
+
+        .btn-hero-secondary {
+            background: transparent;
+            color: white;
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+            transform: translateY(-3px);
+        }
+
+        .hero-image-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-video-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 167, 38, 0.2);
+        }
+
+        .hero-video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+        }
+
+        .hero-float-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            animation: floatCard 3s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .hero-float-card-1 {
+            top: 10%;
+            right: -30px;
+        }
+
+        .hero-float-card-2 {
+            bottom: 15%;
+            left: -30px;
+        }
+
+        .hero-float-card i {
+            color: var(--primary-orange);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .hero-float-card h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--dark-bg);
+            margin: 0;
+        }
+
+        .hero-float-card p {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin: 0;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Carousel Section - Alianzas */
+        .carousel-section {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--dark-bg);
+            letter-spacing: -0.5px;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Infinite Carousel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            animation: scroll 40s linear infinite;
+            width: max-content;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            margin: 0 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 120px;
+        }
+
+        .carousel-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(255, 167, 38, 0.2);
+            border-color: rgba(255, 167, 38, 0.3);
+        }
+
+        .carousel-item img {
+            max-width: 100%;
+            max-height: 80px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: grayscale(100%);
+            transition: filter 0.3s ease;
+        }
+
+        .carousel-item:hover img {
+            filter: grayscale(0%);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(-200px * 8 - 160px));
+            }
+        }
+
+        /* Technology Section */
+        .technology-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .technology-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800') center/cover;
+            opacity: 0.05;
+        }
+
+        .tech-list {
+            list-style: none;
+            padding: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tech-list li {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            padding-left: 45px;
+            position: relative;
+            padding: 20px 20px 20px 70px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .tech-list li:hover {
+            background: rgba(255, 167, 38, 0.1);
+            transform: translateX(10px);
+        }
+
+        .tech-list li::before {
+            content: '\F26A';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-orange);
+            font-size: 1.8rem;
+        }
+
+        .tech-image {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 167, 38, 0.2);
+            border: 3px solid rgba(255, 167, 38, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Why Choose Us Section */
+        .why-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 40px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark-bg);
+        }
+
+        .feature-text {
+            color: var(--medium-gray);
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            position: relative;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 167, 38, 0.15);
+            border-color: rgba(255, 167, 38, 0.3);
+        }
+
+        .testimonial-card::before {
+            content: '\F62A';
+            font-family: 'bootstrap-icons';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.2;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--medium-gray);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--dark-bg);
+            text-align: right;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 167, 38, 0.3);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #262626 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200') center/cover;
+            opacity: 0.05;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact Info Styles */
+        .contact-info-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 35px;
+            padding-bottom: 35px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-info-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(255, 167, 38, 0.3);
+        }
+
+        .contact-details {
+            flex: 1;
+        }
+
+        .contact-details h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-bg);
+            margin-bottom: 10px;
+        }
+
+        .contact-details p {
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .contact-details a {
+            color: var(--medium-gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-details a:hover {
+            color: var(--primary-orange);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            height: 100%;
+            min-height: 500px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0d0d0d;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--secondary-orange);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .carousel-item {
+                width: 180px;
+                height: 110px;
+            }
+
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-180px * 8 - 160px));
+                }
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-section {
+                padding: 80px 0 60px;
+                min-height: auto;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-features {
+                margin-bottom: 30px;
+            }
+
+            .hero-image-container {
+                margin-top: 50px;
+            }
+
+            .navbar-nav .nav-link {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .btn-contact {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .carousel-section {
+                padding: 50px 0;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .carousel-item {
+                width: 160px;
+                height: 100px;
+                margin: 0 15px;
+            }
+
+            .carousel-item img {
+                max-height: 70px;
+            }
+
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-160px * 8 - 120px));
+                }
+            }
+
+            .hero-float-card-1,
+            .hero-float-card-2 {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 6px 18px;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn-hero,
+            .btn-hero-secondary {
+                width: 100%;
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+
+            .carousel-section {
+                padding: 40px 0;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .carousel-item {
+                width: 140px;
+                height: 90px;
+                margin: 0 10px;
+            }
+
+            .carousel-item img {
+                max-height: 60px;
+            }
+
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-140px * 8 - 80px));
+                }
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+
+            .navbar-brand img {
+                height: 40px !important;
+            }
+
+            .carousel-item {
+                width: 130px;
+                height: 80px;
+            }
+
+            .carousel-item img {
+                max-height: 55px;
+            }
+
+            @keyframes scroll {
+                0% {
+                    transform: translateX(0);
+                }
+                100% {
+                    transform: translateX(calc(-130px * 8 - 80px));
+                }
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="./images/logo.png" alt="COASERLOS Logo" style="height: 50px; width: auto;">
+                COASERLOS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="background-color: var(--primary-orange);">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./pages/servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./pages/nosotros.html">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-contact">Contáctanos</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="hero-badge">
+                        <i class="bi bi-shield-check"></i> Certificados y Confiables
+                    </div>
+                    <h1 class="hero-title">Seguridad privada <span>confiable y certificada</span></h1>
+                    <p class="hero-subtitle">Protegemos empresas, hogares y eventos con personal certificado, tecnología avanzada y experiencia garantizada.</p>
+                    
+                    <div class="hero-features">
+                        <div class="hero-feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Personal certificado</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>24/7 Disponibilidad</span>
+                        </div>
+                        <div class="hero-feature-item">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Experiencia garantizada</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <button class="btn btn-hero" onclick="document.querySelector('#contacto').scrollIntoView({behavior: 'smooth'})">Solicita Cotización</button>
+                        <button class="btn btn-hero-secondary" onclick="window.location.href='pages/servicios.html'">Ver Servicios</button>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                    <div class="hero-image-container">
+                        <div class="hero-video-wrapper">
+                            <video autoplay muted loop playsinline>
+                                <source src="./images/video.mp4" type="video/mp4">
+                                Tu navegador no soporta videos HTML5.
+                            </video>
+                        </div>
+                        
+                        <div class="hero-float-card hero-float-card-1 d-none d-lg-block" data-aos="fade-left" data-aos-delay="400">
+                            <i class="bi bi-shield-lock-fill"></i>
+                            <h4>Respuesta Inmediata</h4>
+                        </div>
+                        
+                        <div class="hero-float-card hero-float-card-2 d-none d-lg-block" data-aos="fade-right" data-aos-delay="600">
+                            <i class="bi bi-award-fill"></i>
+                            <h4>Certificaciones</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section - Alianzas Estratégicas -->
+    <section id="alianzas" class="carousel-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Formamos parte y tenemos alianzas estratégicas</h2>
+        </div>
+        
+        <div class="carousel-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="carousel-track">
+                <!-- Primera serie de logos -->
+                <div class="carousel-item">
+                    <img src="./images/1.jpeg" alt="Alianza 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/2.jpeg" alt="Alianza 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/3.jpeg" alt="Alianza 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/4.jpeg" alt="Alianza 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/5.jpeg" alt="Alianza 5">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/6.jpeg" alt="Alianza 6">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/7.jpeg" alt="Alianza 7">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/8.jpeg" alt="Alianza 8">
+                </div>
+
+                <!-- Segunda serie de logos (duplicados para el efecto infinito) -->
+                <div class="carousel-item">
+                    <img src="./images/1.jpeg" alt="Alianza 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/2.jpeg" alt="Alianza 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/3.jpeg" alt="Alianza 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/4.jpeg" alt="Alianza 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/5.jpeg" alt="Alianza 5">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/6.jpeg" alt="Alianza 6">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/7.jpeg" alt="Alianza 7">
+                </div>
+                <div class="carousel-item">
+                    <img src="./images/8.jpeg" alt="Alianza 8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="section-title text-start" style="color: white; margin-bottom: 15px;">Tecnología y Equipos</h2>
+                    <p class="section-subtitle text-start" style="color: rgba(255,255,255,0.7); margin-bottom: 40px;">Innovación al servicio de tu seguridad</p>
+                    <ul class="tech-list">
+                        <li data-aos="fade-right" data-aos-delay="100">Sistemas Avanzados de Detección</li>
+                        <li data-aos="fade-right" data-aos-delay="200">Monitoreo 24/7 en Tiempo Real</li>
+                        <li data-aos="fade-right" data-aos-delay="300">Tecnología de Reconocimiento Facial</li>
+                        <li data-aos="fade-right" data-aos-delay="400">Integración con Apps Móviles</li>
+                        <li data-aos="fade-right" data-aos-delay="500">Análisis de Video Inteligente</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 text-center" data-aos="fade-left" data-aos-delay="200">
+                    <img src="./images/foto3.png" alt="Security Team" class="img-fluid tech-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Por qué elegirnos</h2>
+            <div class="row">
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-box">
+                        <i class="bi bi-shield-fill-check feature-icon"></i>
+                        <h3 class="feature-title">Experiencia</h3>
+                        <p class="feature-text">Profesionales capacitados con más de 15 años en el sector de seguridad privada.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-box">
+                        <i class="bi bi-star-fill feature-icon"></i>
+                        <h3 class="feature-title">Confianza</h3>
+                        <p class="feature-text">Alta reputación y respaldo de cientos de clientes satisfechos en todo el país.</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-box">
+                        <i class="bi bi-headset feature-icon"></i>
+                        <h3 class="feature-title">Soporte</h3>
+                        <p class="feature-text">Atención 24/7 con respuesta inmediata ante cualquier eventualidad o emergencia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact-section">
+        <div class="container">
+            <h2 class="contact-title" data-aos="fade-up">Contáctanos</h2>
+            <p class="contact-subtitle" data-aos="fade-up" data-aos-delay="100">Estamos listos para proteger lo que más te importa</p>
+            
+            <div class="row" data-aos="fade-up" data-aos-delay="200">
+                <!-- Información de Contacto -->
+                <div class="col-lg-6 mb-4">
+                    <div class="contact-info-container">
+                        <!-- Dirección -->
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Dirección</h4>
+                                <p>Shuaras Oe6-08 y Machala<br>Quito 170104, Ecuador</p>
+                            </div>
+                        </div>
+
+                        <!-- Correos Electrónicos -->
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Correo Electrónico</h4>
+                                <a href="mailto:gerencia@coaserlos.net">gerencia@coaserlos.net</a>
+                                <a href="mailto:presidencia@coaserlos.net">presidencia@coaserlos.net</a>
+                                <a href="mailto:coaserlos17@gmail.com">coaserlos17@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <!-- Teléfonos -->
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Operaciones Nacionales</h4>
+                                <a href="tel:+59322270999">(02) 2270-999</a>
+                                <a href="tel:+593997180927">+593 997180927</a>
+                                <a href="tel:+593997181635">+593 997181635</a>
+                            </div>
+                        </div>
+
+                        <!-- Central de Comunicaciones -->
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Central de Comunicaciones</h4>
+                                <a href="tel:+59322434100">(02) 2434-100</a>
+                                <a href="tel:+59322438054">(02) 2438-054</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa -->
+                <div class="col-lg-6">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3989.8061714895175!2d-78.4990686250354!3d-0.14139329985721252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMMKwMDgnMjkuMCJTIDc4wrAyOSc0Ny40Ilc!5e0!3m2!1ses!2sec!4v1768438307062!5m2!1ses!2sec" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 COASERLOS. Todos los derechos reservados. | Diseñado con <i class="bi bi-heart-fill" style="color: var(--primary-orange);"></i></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form button functionality
+        document.querySelectorAll('.btn-contact').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('#contacto').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('.navbar-custom');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
